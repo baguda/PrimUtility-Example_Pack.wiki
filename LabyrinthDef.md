@@ -176,10 +176,43 @@ This represents the minimal number of steps away the labyrinth will spawn on the
 
 ### Definitions
 `<BlockDefName>string</BlockDefName>`
+
+This is the `<defName>` of the ThingDef that will be spawned into the the labyrinth as blockers unless overridden by `<UseBlockFloors>`. Intended for use with the "Wall" defName but you can try to throw other stuff into it to see what happens. You can designate it spawn rough stone walls with the defName of the raw resource, eg: "Slate" or "Limestone". 
+
+
 `<FloorDefName>string</FloorDefName>`
+
+This is the `<defName>` of the TerrainDef that will be spawned into the labyrinth as the main path and also on the area outside of path with `<isShellFloored>`. 
+
+
 `<DoorDefName>string</DoorDefName>`
+
+The `<defName>` of the ThingDef that will be spawned into the enterance and exits of the labyrinth using `<isOutDoored>`.
+
+ 
 `<BlockStuffDefName>string</BlockStuffDefName>`
+
+The `<defName>` of the stuff that the `<BlockDefName>' is made of. Unused if `<BlockDefName>` is a rough stone wall.
+
+
 `<FloorBlockDefName>string</FloorBlockDefName>`
+
+This is the `<defName>` of the TerrainDef that will be spawned into the labyrinth as blockers by `<UseBlockFloors>`.
+
+
 `<DoorStuffDefName>string</DoorStuffDefName>`
+
+The `<defName>` of the stuff that the `<DoorDefName>' is made of. eg: "WoodLog"
+
+
+### Encounters
+PrimUtility implements a RPG encounter system to place both loot and enemies into the Labyrinth. This system is based on a RPG spawner thingComp that I developed on another project. More details on the EncounterDef Page.
+
 `<encounterDefNames><li>string</li></encounterDefNames>`
+
+A list of the `<defName>` of the EncounterDefs that will be spawned into the labyrinth at points of interest (dead ends).
+
+
 `<lootDefNames><li>string</li></lootDefNames>`
+
+Obsolete as loot drops are handled inside of the EncounterDef now. Avoid use as it is likely to be removed.
