@@ -123,16 +123,31 @@ If the outer path areas, as defined by `<isFilled>,<isWalled>, and <isOutlined>`
 
 `<isWalkOut>bool</isWalkOut>`
 
-Okay these don't really represent my best work and may be overhauled soon... The idea is to create entrances and "exits" 
+Okay these don't really represent my best work and may be overhauled soon... The idea is to create entrances and "exits" along the edges of the labyrinth. `<isWalkIn>` and `<isWalkOut>` indicate if the labyrinth has an exit or entrance to walk into or out of. I suggest using walk in but not walk out as much due to the encounter system. Teleporters can also be used to bring pawns into or out of the labyrinth. 
+`<isInZDir>` and '<isOutZDir>` indicate if the the "In" or the "Out" are on the z-axis (Vertical) or the x-axis (Horizontal).
+`<isInPosDir>` and `<isOutPosDir>` indicate if the the "In" or the "Out" are on the positive (Left, Top) side of the axis.
+
 
 ### Parameters
 `<SpaceCorner>(int,0,int)</SpaceCorner>`
 
+This is the location of the bottom left corner of the labyrinth as it will spawn on the map. The placement of this point should take into consideration the values of `<SpaceVector>` and `<MapSize>` as its x and z values should be less than the x and z values of both.  This value takes in what is called an IntVec3 which is a 3D vector with integer(whole numbers) components. The first int represents the x-value (horizontal) of the location, the third value represents the z-value (vertical) of the location. The parenthesis are necessary as well as the 0 value in the middle for the y-value.
+
+
 `<SpaceVector>(int,0,int)</SpaceVector>`
+
+This is the location of the top right corner of the labyrinth as it will spawn on the map. The placement of this point should take into consideration the values of `<SpaceCorner>` and `<MapSize>` as its x and z values should be less than the x and z values of `<MapSize>` but greater than the values of `<SpaceCorner>`. This value takes in what is called an IntVec3 which is a 3D vector with integer(whole numbers) components. The first int represents the x-value (horizontal) of the location, the third value represents the z-value (vertical) of the location. The parenthesis are necessary as well as the 0 value in the middle for the y-value.
+
 
 `<PathWidth>int</PathWidth>`
 
+This whole positive, non-zero value represents the resultant path width within a labyrinth. The path width is used to scale the labyrinth given the size as defined by `<SpaceCorner>` and `<SpaceVector>` and is used to space hallways as to minimize path breaches. Overall, the width of the hallways on the map in cells will be this value times two, plus one. 
+
+
 `<MapSize>(int,1,int)</MapSize>`
+
+This indicates the total size of the map that the labyrinth will spawn on. Labyrinths cannot be spawned onto existing maps (yet...). Multiple labyrinths can be spawned into one map using the `<IsLinked>` function. The sizing of the map should take into consideration the values of `<SpaceVector>` and `<SpaceCorner>` as its x and z values should be greater than the x and z values of both. This value takes in what is called an IntVec3 which is a 3D vector with integer(whole numbers) components. The first int represents the max x-value (horizontal) of the map, the third value represents the max z-value (vertical) of the map. The parenthesis are necessary as well as the 1 value in the middle for the y-value.
+
 
 `<WorldObjName>string</WorldObjName>`
 
