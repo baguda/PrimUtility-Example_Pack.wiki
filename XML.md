@@ -1,0 +1,47 @@
+# LabyrinthDef
+`
+   <PRimUtility.LabyrinthDef>
+
+	<defName>string</defName>
+	<label>string</label>
+        <isFilled>bool</isFilled>
+        <isWalled>bool</isWalled>
+        <isOutlined>bool</isOutlined>
+        <isRoofed>bool</isRoofed>
+        <isShellRoofed>bool</isShellRoofed>
+        <isShellFloored>bool</isShellFloored>
+        <isCaveLike>bool</isCaveLike>
+        <isInZDir>bool</isInZDir>
+        <isInPosDir>bool</isInPosDir>
+        <isOutZDir>bool</isOutZDir>
+        <isOutPosDir>bool</isOutPosDir>
+        <isWalkIn>bool</isWalkIn>
+        <isWalkOut>bool</isWalkOut>
+        <isOutDoored>bool</isOutDoored>
+        <UseBlockFloors>bool</UseBlockFloors>
+        <SpaceCorner>(int,0,int)</SpaceCorner>		
+        <SpaceVector>(int,0,int)</SpaceVector>		
+        <PathWidth>int</PathWidth>
+        <BlockDefName>string</BlockDefName>
+        <FloorDefName>string</FloorDefName>
+        <DoorDefName>string</DoorDefName>
+        <BlockStuffDefName>string</BlockStuffDefName>
+        <FloorBlockDefName>string</FloorBlockDefName>
+        <DoorStuffDefName>string</DoorStuffDefName>
+        <encounterDefNames>
+			<li>string</li>
+			<li>string</li>
+	</encounterDefNames>
+        <lootDefNames>
+			<li>string</li>
+	</lootDefNames>
+        <MapSize>(int,1,int)</MapSize>
+        <WorldObjName>string</WorldObjName>
+	<IsLinked>bool</IsLinked>
+	<LinkedLabyrinthDefNames>
+	               <li>string</li>
+	</LinkedLabyrinthDefNames>
+	<TargetBiome>string</TargetBiome>
+        <StepsAway>int</StepsAway>
+  </PRimUtility.LabyrinthDef>
+`
