@@ -151,13 +151,28 @@ This indicates the total size of the map that the labyrinth will spawn on. Labyr
 
 `<WorldObjName>string</WorldObjName>`
 
+This is the `<defName>` of the WorldObjectDef that the MapGeneratorDef and GenStepDef. This allows for the individualization of MapGenerator Defs as well as control over the world map icon of the labyrinth map.
+
+
 `<IsLinked>bool</IsLinked>`
+
+If the Labyrinth is the head labyrinth in a chain of linked labyrinths from `<LinkedLabyrinthDefNames>`. All linked labyrinths will spawn in to the head labyrinth's map. The positions and sizes of ALL of the linked labyrinths should be considered in the Head Labyrinth's `<MapSize>` as well its own size and position to avoid overlapping spawns (unless desired... play with it and see).  
+
 
 `<LinkedLabyrinthDefNames><li>string</li></LinkedLabyrinthDefNames>`
 
+This is a list of the `<defName>`'s of other LabyrinthDefs that are linked with this LabyrinthDef as the Head. When generated a linked labyrinth cannot be the head of of a new chain, its values of `<IsLinked>` and `<LinkedLabyrinthDefNames>` are not read. LabyrinthDefs can still be generated independently and repeatedly regardless of being on another LabyrinthDef's link list.
+
+
 `<TargetBiome>string</TargetBiome>`
 
+This represents the biome that the labyrinth map will spawn on. When generating a map, the utility does a random walk algorithm to place the world object on, this value limits the walk to end only on the target biome.
+
+
 `<StepsAway>int</StepsAway>`
+
+This represents the minimal number of steps away the labyrinth will spawn on the world from the tile of the spawner. When generating a map, the utility does a random walk algorithm to place the world object on, this value sets the minimal number of steps.
+
 
 ### Definitions
 `<BlockDefName>string</BlockDefName>`
