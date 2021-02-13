@@ -1,0 +1,37 @@
+# EncounterDef
+<pre><code>
+  <PRimUtility.EncounterDef> 
+  	<defName>string</defName> 
+	<label>string</label> 
+        <enemySpawnerNames> 
+		<li>string</li> 
+	</enemySpawnerNames>
+        <lootSpawnerNames>
+                <li>string</li>
+	</lootSpawnerNames>
+        <encounterLevel>int</encounterLevel>
+        <SpawnSpread>int</SpawnSpread>
+        <makeRoom>bool</makeRoom>
+         <roomSize>(int,0,int)</roomSize>
+   </PRimUtility.EncounterDef>
+</code></pre>
+
+## Functionality
+The EncounterDef configures individual instances of an encounter that will spawn inside of the labyrinth. The encounters implement a spawner comp property that allows for the generation of pawns and items at specific locations and with specific triggers. EncounterDefs are listed in the LabyrinthDef they are to be spawned into.
+
+### Basic
+ <PRimUtility.EncounterDef> 
+  	<defName>string</defName> 
+	<label>string</label> 
+
+        <enemySpawnerNames> 
+		<li>string</li> 
+	</enemySpawnerNames>
+        <lootSpawnerNames>
+                <li>string</li>
+	</lootSpawnerNames>
+
+        <encounterLevel>int</encounterLevel>
+        <SpawnSpread>int</SpawnSpread>
+        <makeRoom>bool</makeRoom>
+         <roomSize>(int,0,int)</roomSize>
