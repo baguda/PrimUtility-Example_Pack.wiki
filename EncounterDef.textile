@@ -24,14 +24,25 @@ The EncounterDef configures individual instances of an encounter that will spawn
   	<defName>string</defName> 
 	<label>string</label> 
 
-        <enemySpawnerNames> 
-		<li>string</li> 
-	</enemySpawnerNames>
-        <lootSpawnerNames>
-                <li>string</li>
-	</lootSpawnerNames>
 
-        <encounterLevel>int</encounterLevel>
-        <SpawnSpread>int</SpawnSpread>
-        <makeRoom>bool</makeRoom>
-         <roomSize>(int,0,int)</roomSize>
+### Parameters
+
+`<enemySpawnerNames><li>string</li></enemySpawnerNames>`
+
+a list of `<defName>` for the ThingDefs that are buildings with the CompProperties_PawnSpawner to be spawned into the labyrinth. Technically this could work with any thingDef that is a Building. This cannot spawn pawns directly.
+
+
+<lootSpawnerNames><li>string</li></lootSpawnerNames>
+
+a list of `<defName>` for the ThingDefs that are buildings with the CompProperties_PawnSpawner to be spawned into the labyrinth. This is a parallel spawn channel for using spawners intended for loot.
+
+`<encounterLevel>int</encounterLevel>`
+
+This value is used to determine the position of the encounter relative to where the start is at. This should be a value between 1 and 100 where 1 is most common and 100 is boss. 
+
+`<SpawnSpread>int</SpawnSpread>`
+
+The distance from the center of the path the spawner can spawn at.
+
+<makeRoom>bool</makeRoom>
+<roomSize>(int,0,int)</roomSize>
